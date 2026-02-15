@@ -1,113 +1,555 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FitVault Press</title>
-<style>
-body {
-  margin:0;
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  background: linear-gradient(135deg,#0f0f1a,#111827);
-  color:white;
-  text-align:center;
-}
-header {
-  padding:60px 20px;
-}
-h1 {
-  font-size:40px;
-  background: linear-gradient(90deg,#f472b6,#38bdf8,#34d399);
-  -webkit-background-clip: text;
-  color: transparent;
-}
-.subtitle {
-  color:#bbb;
-  margin-top:15px;
-  max-width:600px;
-  margin-left:auto;
-  margin-right:auto;
-}
-.button {
-  display:inline-block;
-  margin-top:25px;
-  padding:14px 28px;
-  background:white;
-  color:black;
-  border-radius:12px;
-  font-weight:bold;
-  text-decoration:none;
-}
-.products {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:30px;
-  padding:40px 20px;
-}
-.card {
-  background:#1f2937;
-  padding:30px;
-  border-radius:20px;
-  width:280px;
-  box-shadow:0 10px 40px rgba(0,0,0,0.4);
-}
-.price {
-  font-size:24px;
-  font-weight:bold;
-  margin:15px 0;
-}
-.buy {
-  background:#34d399;
-  color:black;
-  padding:10px 20px;
-  border-radius:10px;
-  text-decoration:none;
-  font-weight:bold;
-}
-footer {
-  padding:40px 20px;
-  color:#888;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FitVault Press — Premium Health & Fitness eBooks</title>
+  <meta name="description" content="Premium health & fitness eBooks designed for real results. Instant download. Bundles, best-sellers, and bouijee design." />
+  <style>
+    :root{
+      --bg:#070812;
+      --card: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.12);
+      --muted: rgba(255,255,255,.70);
+      --muted2: rgba(255,255,255,.55);
+      --shadow: 0 20px 80px rgba(0,0,0,.55);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:#fff;
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(244,114,182,.35), transparent 60%),
+                  radial-gradient(900px 500px at 10% 80%, rgba(52,211,153,.18), transparent 55%),
+                  radial-gradient(900px 500px at 90% 85%, rgba(56,189,248,.20), transparent 55%),
+                  linear-gradient(180deg, #05050c, var(--bg));
+      min-height:100vh;
+    }
+    a{color:inherit}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .topbar .inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:38px;height:38px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(244,114,182,.35), rgba(56,189,248,.25), rgba(52,211,153,.22));
+      border:1px solid var(--stroke);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      display:grid; place-items:center;
+    }
+    .logo svg{opacity:.95}
+    .brand b{display:block;font-size:14px;letter-spacing:.2px}
+    .brand span{display:block;font-size:11px;color:var(--muted2);margin-top:1px}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      padding:8px 12px; border-radius:999px;
+      font-size:12px; color:var(--muted);
+      white-space:nowrap;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 16px;
+      border-radius:16px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.08);
+      color:#fff; text-decoration:none;
+      font-weight:800; font-size:13px;
+      transition: transform .08s ease, background .2s ease;
+    }
+    .btn:hover{background: rgba(255,255,255,.12)}
+    .btn:active{transform: scale(.98)}
+    .btn.primary{
+      background:#fff;color:#000;border-color: rgba(255,255,255,.6);
+    }
+    .btn.primary:hover{background: rgba(255,255,255,.92)}
+    .banner{
+      border-top:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      font-size:12px;
+      color:var(--muted);
+    }
+    .banner .inner{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:10px 0; gap:12px;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:999px;background:#34d399;
+      box-shadow:0 0 0 6px rgba(52,211,153,.12);
+      display:inline-block;
+      animation:pulse 1.6s infinite;
+    }
+    @keyframes pulse{
+      0%{transform:scale(1); opacity:1}
+      50%{transform:scale(1.12); opacity:.7}
+      100%{transform:scale(1); opacity:1}
+    }
+
+    /* Hero */
+    .hero{padding:46px 0 14px}
+    .grid{display:grid; gap:22px}
+    .heroGrid{grid-template-columns: 1.15fr .85fr}
+    @media (max-width: 900px){ .heroGrid{grid-template-columns: 1fr} }
+    .kickers{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px}
+    h1{
+      margin:10px 0 10px;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height:1.02;
+      letter-spacing:-.02em;
+    }
+    .grad{
+      background: linear-gradient(90deg,#f472b6,#38bdf8,#34d399);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .lead{color:var(--muted); max-width: 620px; font-size:15px; line-height:1.65}
+    .ctaRow{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
+    .metaRow{display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-top:18px}
+    @media (max-width:700px){ .metaRow{grid-template-columns:1fr} }
+    .mini{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      border-radius: 18px;
+      padding:14px;
+    }
+    .mini small{color:var(--muted2);display:block;font-size:11px}
+    .mini b{display:block;margin-top:4px;font-size:14px}
+
+    /* Cards */
+    .card{
+      border:1px solid var(--stroke);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .cardPad{padding:18px}
+    .featuredTop{
+      display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+    }
+    .tag{
+      display:inline-flex; align-items:center;
+      font-size:11px; font-weight:800; letter-spacing:.14em;
+      color:var(--muted2);
+      text-transform:uppercase;
+    }
+    .priceBox{
+      text-align:right;
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.25);
+      padding:10px 12px;
+      border-radius: 18px;
+      min-width: 120px;
+    }
+    .strike{color:rgba(255,255,255,.45); text-decoration: line-through; font-size:12px}
+    .price{font-size:22px;font-weight:900;margin-top:2px}
+    .featTitle{font-size:20px;font-weight:900;margin:6px 0 4px}
+    .featSub{color:var(--muted); font-size:13px; line-height:1.5}
+    .checklist{display:grid; gap:10px; margin:14px 0 16px}
+    .li{display:flex; gap:10px; align-items:flex-start; color:rgba(255,255,255,.82); font-size:13px}
+    .tick{width:18px;height:18px;border-radius:6px;background: rgba(52,211,153,.18); border:1px solid rgba(52,211,153,.25); display:grid; place-items:center; margin-top:1px}
+    .tick svg{width:14px;height:14px}
+    .quote{
+      border-top:1px solid var(--stroke);
+      background: rgba(0,0,0,.22);
+      padding:14px 16px;
+      color: rgba(255,255,255,.80);
+      font-size:13px; line-height:1.6;
+    }
+    .quote span{color:rgba(255,255,255,.55)}
+
+    /* Shop */
+    .section{padding:30px 0 8px}
+    .section h2{
+      margin:0;
+      font-size: clamp(22px, 2.2vw, 30px);
+      letter-spacing:-.02em;
+    }
+    .section p{margin:10px auto 0; color:var(--muted); max-width:720px; line-height:1.65; font-size:14px}
+    .products{display:grid; grid-template-columns: repeat(3,1fr); gap:16px; margin-top:18px}
+    @media (max-width:900px){ .products{grid-template-columns:1fr} }
+    .prod{padding:18px}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.25);
+      padding:7px 10px; border-radius:999px;
+      font-size:12px; color: rgba(255,255,255,.78);
+    }
+    .prod h3{margin:10px 0 6px; font-size:18px; font-weight:900}
+    .prod .desc{color:var(--muted); font-size:13px; line-height:1.55}
+    .row{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; margin-top:14px}
+    .prod .pstrike{color:rgba(255,255,255,.45); text-decoration:line-through; font-size:12px}
+    .prod .pprice{font-size:22px; font-weight:950}
+    .bullets{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:8px}
+    .bullets li{display:flex; gap:10px; color:rgba(255,255,255,.82); font-size:13px; line-height:1.45}
+    .subcard{
+      margin-top:12px;
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.22);
+      border-radius: 18px;
+      padding:12px;
+      color: rgba(255,255,255,.72);
+      font-size:12px;
+      line-height:1.55;
+    }
+
+    /* Freebies */
+    .free{
+      display:grid; grid-template-columns: 1.05fr .95fr; gap:16px; align-items:stretch;
+    }
+    @media (max-width:900px){ .free{grid-template-columns:1fr} }
+    .input{
+      width:100%;
+      border-radius: 16px;
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.24);
+      padding:12px 14px;
+      color:#fff;
+      font-size:14px;
+      outline:none;
+    }
+    .input::placeholder{color: rgba(255,255,255,.40)}
+    .notice{font-size:12px;color:rgba(255,255,255,.55); margin-top:10px}
+
+    /* Sticky bar */
+    .sticky{
+      position:fixed; left:50%; transform:translateX(-50%);
+      bottom:14px; width:min(940px, calc(100% - 24px));
+      z-index:60;
+    }
+    .stickyInner{
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.45);
+      backdrop-filter: blur(14px);
+      border-radius: 18px;
+      padding:12px 14px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      box-shadow: 0 22px 80px rgba(0,0,0,.55);
+    }
+    .sticky small{color: rgba(255,255,255,.60); display:block; font-size:11px}
+    .sticky b{font-size:13px}
+    .toast{
+      position:fixed; right:14px; top:88px; z-index:90;
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(14px);
+      border-radius: 16px;
+      padding:10px 12px;
+      font-size:13px;
+      display:none;
+    }
+    footer{
+      padding:34px 0 120px;
+      border-top:1px solid var(--stroke);
+      background: rgba(0,0,0,.22);
+      margin-top: 26px;
+      color: rgba(255,255,255,.62);
+      font-size:12px;
+    }
+    .links{display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:10px}
+    .links a{color: rgba(255,255,255,.70); text-decoration:none}
+    .links a:hover{text-decoration:underline}
+  </style>
 </head>
 <body>
 
-<header>
-<h1>FitVault Press</h1>
-<p class="subtitle">
-Premium health & fitness eBooks designed for real results without the misery.
-Clean plans. Boujee vibes. Instant download.
-</p>
-<a href="#shop" class="button">Shop Now</a>
-</header>
+  <div class="topbar">
+    <div class="wrap inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <b>FitVault Press</b>
+          <span>Health & fitness eBooks with taste.</span>
+        </div>
+      </div>
 
-<section id="shop" class="products">
-<div class="card">
-<h2>LEAN IN 30</h2>
-<p>30-day fat loss blueprint</p>
-<div class="price">$19</div>
-<a href="#" class="buy">Buy Now</a>
-</div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="pill" title="Instant digital delivery">⚡ Instant download</div>
+        <div class="pill" title="Simple refund promise">🛡️ 7-day “try it” guarantee</div>
+        <a class="btn primary" href="#bundle">Get the Bundle — $49</a>
+      </div>
+    </div>
 
-<div class="card">
-<h2>GLUTE & CORE LUXE</h2>
-<p>Build shape & strength fast</p>
-<div class="price">$24</div>
-<a href="#" class="buy">Buy Now</a>
-</div>
+    <div class="banner">
+      <div class="wrap inner">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="dot"></span>
+          <div><b style="color:#fff">Today only:</b> Bundle drops to <b style="color:#fff">$49</b> (normally <span style="text-decoration:line-through;opacity:.7">$147</span>)</div>
+        </div>
+        <a class="btn" href="#shop">Shop now →</a>
+      </div>
+    </div>
+  </div>
 
-<div class="card">
-<h2>METABOLIC RESET</h2>
-<p>Energy, digestion & cravings control</p>
-<div class="price">$29</div>
-<a href="#" class="buy">Buy Now</a>
-</div>
-</section>
+  <main class="wrap">
+    <section class="hero">
+      <div class="grid heroGrid">
+        <div>
+          <div class="kickers">
+            <span class="pill">⭐ 4.9/5 avg rating (demo)</span>
+            <span class="pill">🥬 Evidence-based + realistic</span>
+            <span class="pill">🔥 “Start today” friendly</span>
+          </div>
 
-<footer>
-© 2026 FitVault Press — Instant Download Digital Products
-</footer>
+          <h1>Your next glow-up is a <span class="grad">download away</span>.</h1>
+          <p class="lead">
+            Premium programs for the “I want results but I’m not trying to suffer” crowd.
+            Clean structure, bouijee vibe, and the kind of simplicity that makes people actually follow through.
+          </p>
+
+          <div class="ctaRow">
+            <a class="btn primary" href="#shop">Shop best sellers →</a>
+            <a class="btn" href="#bundle">Impulse bundle</a>
+            <a class="btn" href="#freebies">Get freebies</a>
+          </div>
+
+          <div class="metaRow">
+            <div class="mini">
+              <small>Format</small>
+              <b>PDF + Mobile-friendly</b>
+            </div>
+            <div class="mini">
+              <small>Workouts</small>
+              <b>30–45 mins</b>
+            </div>
+            <div class="mini">
+              <small>Style</small>
+              <b>Simple + luxe</b>
+            </div>
+          </div>
+
+          <div class="notice">*Not medical advice. If pregnant/injured/under care, run changes by your clinician.</div>
+        </div>
+
+        <div class="card" id="bundle">
+          <div class="cardPad">
+            <div class="featuredTop">
+              <div>
+                <div class="tag">Featured</div>
+                <div class="featTitle">THE VAULT BUNDLE</div>
+                <div class="featSub">All 3 programs + a “Weekend Damage Control” cheat sheet.</div>
+              </div>
+              <div class="priceBox">
+                <div class="strike">$147</div>
+                <div class="price">$49</div>
+              </div>
+            </div>
+
+            <div class="checklist">
+              <div class="li">
+                <div class="tick">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M20 6L9 17l-5-5" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div>Meal templates + grocery lists (high-protein, easy)</div>
+              </div>
+              <div class="li">
+                <div class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div>Home & gym training plans (progressive + doable)</div>
+              </div>
+              <div class="li">
+                <div class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div>Macro method that doesn’t ruin your brain</div>
+              </div>
+              <div class="li">
+                <div class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div>Bonuses: cravings + sleep checklist</div>
+              </div>
+            </div>
+
+            <div class="ctaRow">
+              <a class="btn primary" href="#" onclick="buy('Vault Bundle',49);return false;">Buy bundle now</a>
+              <a class="btn" href="#" onclick="toast('Gift cards coming soon 👀');return false;">Gift it</a>
+            </div>
+          </div>
+
+          <div class="quote">
+            “I finally stopped starting over every Monday. The weekend plan is a cheat code.”
+            <span>— Kayla (verified buyer, demo)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shop">
+      <div style="text-align:center">
+        <div class="tag">Shop the collection</div>
+        <h2>Clean, premium programs that sell themselves</h2>
+        <p>Three signature eBooks — each built to feel luxe, simple, and effective. Designed to trigger the “ok fine, I’m buying it” impulse.</p>
+      </div>
+
+      <div class="products">
+        <div class="card prod">
+          <div class="badge">🏆 Best Seller</div>
+          <h3>LEAN IN 30</h3>
+          <div class="desc">A no-BS fat loss blueprint that feels doable — even with weekends.</div>
+
+          <div class="row">
+            <div>
+              <div class="pstrike">$39</div>
+              <div class="pprice">$19</div>
+            </div>
+            <a class="btn primary" href="#" onclick="buy('LEAN IN 30',19);return false;">Buy now</a>
+          </div>
+
+          <ul class="bullets">
+            <li>✅ 30-day training plan (home + gym options)</li>
+            <li>✅ Simple calorie/macro method (no obsession)</li>
+            <li>✅ Grocery list + meal templates</li>
+            <li>✅ Weekend-proof strategy</li>
+          </ul>
+
+          <div class="subcard"><b>Best for:</b> Busy people who want results without living in the gym.</div>
+        </div>
+
+        <div class="card prod">
+          <div class="badge">✨ New Drop</div>
+          <h3>GLUTE & CORE LUXE</h3>
+          <div class="desc">Build curves, strength, posture — minimal equipment and clear cues.</div>
+
+          <div class="row">
+            <div>
+              <div class="pstrike">$49</div>
+              <div class="pprice">$24</div>
+            </div>
+            <a class="btn primary" href="#" onclick="buy('GLUTE & CORE LUXE',24);return false;">Buy now</a>
+          </div>
+
+          <ul class="bullets">
+            <li>✅ 3-day split + progressive overload guide</li>
+            <li>✅ Form cues + “feel it” fixes</li>
+            <li>✅ Core sculpt circuit (10 mins)</li>
+            <li>✅ 12-week progression map</li>
+          </ul>
+
+          <div class="subcard"><b>Best for:</b> Anyone who wants shape + strength fast.</div>
+        </div>
+
+        <div class="card prod">
+          <div class="badge">💎 Fan Favorite</div>
+          <h3>METABOLIC RESET</h3>
+          <div class="desc">Energy, digestion, cravings — without weird rules or influencer nonsense.</div>
+
+          <div class="row">
+            <div>
+              <div class="pstrike">$59</div>
+              <div class="pprice">$29</div>
+            </div>
+            <a class="btn primary" href="#" onclick="buy('METABOLIC RESET',29);return false;">Buy now</a>
+          </div>
+
+          <ul class="bullets">
+            <li>✅ Meal timing + fiber strategy</li>
+            <li>✅ Protein-first snack swaps</li>
+            <li>✅ Sleep & stress checklist</li>
+            <li>✅ Simple supplement notes</li>
+          </ul>
+
+          <div class="subcard"><b>Best for:</b> If you’re tired, bloated, or stuck in cravings.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="freebies">
+      <div class="card cardPad free">
+        <div>
+          <div class="tag">Freebies</div>
+          <h2 style="margin-top:8px">Get a free “High-Protein Grocery List”</h2>
+          <p style="margin-left:0;margin-right:0">
+            Drop your email and I’ll send you a grocery list + a 10-minute “no excuses” workout.
+            (Also: first dibs when new drops hit.)
+          </p>
+
+          <div class="ctaRow">
+            <input id="email" class="input" placeholder="you@email.com" />
+            <a class="btn primary" href="#" onclick="join();return false;">Send freebies</a>
+          </div>
+          <div class="notice">No spam. Just glow-up energy.</div>
+        </div>
+
+        <div class="card" style="box-shadow:none;background:rgba(0,0,0,.22);border-radius:18px;border:1px solid var(--stroke);padding:16px">
+          <div class="tag">Why people buy</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+            <div class="mini"><small>Fast start</small><b>You can begin tonight.</b></div>
+            <div class="mini"><small>Simple rules</small><b>No weird diets.</b></div>
+            <div class="mini"><small>Premium feel</small><b>Looks like a brand.</b></div>
+            <div class="mini"><small>Proof-driven</small><b>Built on fundamentals.</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky" aria-hidden="false">
+    <div class="stickyInner">
+      <div>
+        <small>🔥 Limited bundle pricing</small>
+        <b>Vault Bundle <span style="opacity:.6;text-decoration:line-through">$147</span> <span class="grad">$49</span></b>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="btn" href="#shop">Peek</a>
+        <a class="btn primary" href="#" onclick="buy('Vault Bundle',49);return false;">Buy bundle</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <div class="wrap" style="text-align:center">
+      <b style="color:#fff">FitVault Press</b>
+      <div style="margin-top:6px">© <span id="yr"></span> — Instant-download digital products</div>
+      <div class="links">
+        <a href="#" onclick="toast('Refund policy: 7-day “try it” guarantee (placeholder)');return false;">Refund policy</a>
+        <a href="#" onclick="toast('Terms (placeholder)');return false;">Terms</a>
+        <a href="#" onclick="toast('Contact: add your email later');return false;">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    function toast(msg){
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window.__t);
+      window.__t = setTimeout(()=>{t.style.display='none';}, 2600);
+    }
+
+    function buy(name, price){
+      // For now this is a demo. Later we’ll replace with Stripe/Gumroad checkout links.
+      toast("✅ Added: " + name + " — $" + price + " (checkout coming next)");
+    }
+
+    function join(){
+      const el = document.getElementById('email');
+      const v = (el.value || "").trim();
+      if(!v || !v.includes("@")) return toast("Enter a real email and I’ll send the freebies 😄");
+      el.value = "";
+      toast("🔥 Welcome to the Vault. Freebies incoming (demo).");
+    }
+  </script>
 
 </body>
 </html>
